@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react'
-import { supabase } from '../lib/supabase.ts'
-import type { Product } from '../types/index.ts'
+import { Link } from 'react-router'
+import { supabase } from '../lib/supabase'
+import { inr } from '../lib/format'
+import ProductImage from '../components/ProductImage'
+import type { Product } from '../types'
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([])
+  const [loaded, setLoaded] = useState(false)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -15,6 +19,7 @@ export default function Home() {
       .then(({ data, error }) => {
         if (error) setError('Could not load products.')
         else setProducts((data ?? []) as Product[])
+        setLoaded(true)
       })
   }, [])
 
@@ -28,16 +33,27 @@ export default function Home() {
       </p>
 
       {error && <p className="mt-6 text-accent">{error}</p>}
+      {loaded && !error && products.length === 0 && (
+        <p className="mt-10 text-muted">No pairs listed right now. Check back soon.</p>
+      )}
 
-      <ul className="mt-10 divide-y divide-line border-y border-line">
-        {products.map((p) => (
-          <li key={p.id} className="flex items-baseline justify-between py-3">
-            <span>
-              <span className="text-muted">{p.brand}</span> {p.name}
-            </span>
-            <span className="font-mono">₹{p.price_inr.toLocaleString('en-IN')}</span>
-          </li>
-        ))}
+      <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
+        {products.map((p) => {
+          const soldOut = p.product_sizes.every((s) => s.stock === 0)
+          return (
+            <li key={p.id}>
+              <Link to={`/product/${p.id}`} className="group block">
+                <ProductImage src={p.images[0]} alt={`${p.brand} ${p.name}`} label={p.brand} />
+                <p className="mt-2 text-sm text-muted">{p.brand}</p>
+                <p className="font-medium group-hover:underline underline-offset-4">{p.name}</p>
+                <p className="font-mono text-sm">
+                  {inr(p.price_inr)}
+                  {soldOut && <span className="ml-2 text-accent">Sold out</span>}
+                </p>
+              </Link>
+            </li>
+          )
+        })}
       </ul>
     </>
   )

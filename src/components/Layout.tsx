@@ -1,10 +1,13 @@
 import { Link, NavLink, Outlet } from 'react-router'
 import { ShoppingBag } from 'lucide-react'
+import { useCart } from '../context/cartContext'
 
 const navLink =
   'text-sm font-medium hover:text-accent aria-[current=page]:underline underline-offset-4'
 
 export default function Layout() {
+  const { count } = useCart()
+
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="border-b border-line">
@@ -15,8 +18,13 @@ export default function Layout() {
           <nav className="flex items-center gap-6">
             <NavLink to="/" end className={navLink}>Shop</NavLink>
             <a href="#visit" className={navLink}>Visit</a>
-            <Link to="/cart" aria-label="Cart" className="hover:text-accent">
+            <Link
+              to="/cart"
+              aria-label={`Cart, ${count} items`}
+              className="flex items-center gap-1 hover:text-accent"
+            >
               <ShoppingBag size={20} strokeWidth={1.75} />
+              {count > 0 && <span className="font-mono text-sm">{count}</span>}
             </Link>
           </nav>
         </div>
