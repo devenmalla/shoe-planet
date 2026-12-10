@@ -1,3 +1,14 @@
+import { Route, Routes } from 'react-router'
+import Layout from './components/Layout'
+import Home from './pages/Home'
+
 export default function App() {
-  return <h1 className="p-6 text-2xl font-semibold text-accent">Shoe Planet</h1>
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="*" element={<p>Page not found.</p>} />
+      </Route>
+    </Routes>
+  )
 }
