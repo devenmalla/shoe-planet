@@ -17,7 +17,13 @@ export default function Layout() {
           </Link>
           <nav className="flex items-center gap-6">
             <NavLink to="/" end className={navLink}>Shop</NavLink>
-            <a href="#visit" className={navLink}>Visit</a>
+            <button
+  type="button"
+  className={`${navLink} cursor-pointer`}
+  onClick={() => document.getElementById('visit')?.scrollIntoView()}
+>
+  Visit
+</button>
             <Link
               to="/cart"
               aria-label={`Cart, ${count} items`}

@@ -1,9 +1,10 @@
 import { Link } from 'react-router'
 import { useCart } from '../context/cartContext'
 import { inr } from '../lib/format'
+import { primaryBtn } from '../lib/ui'
 
 export default function CartPage() {
-  const { items, subtotal, setQty, remove } = useCart()
+  const { items, subtotal, setQty } = useCart()
 
   if (items.length === 0) {
     return (
@@ -25,13 +26,9 @@ export default function CartPage() {
               <p className="text-sm text-muted">{i.brand}</p>
               <p className="font-medium">{i.name}</p>
               <p className="font-mono text-sm text-muted">UK {i.size}</p>
-              <button
-                type="button"
-                onClick={() => remove(i.productId, i.size)}
-                className="mt-1 text-sm underline underline-offset-4 hover:text-accent"
-              >
-                Remove
-              </button>
+              <Link to="/checkout" className={`${primaryBtn} mt-6 inline-block`}>
+  Checkout
+</Link>
             </div>
             <div className="flex items-center gap-4">
               <label className="sr-only" htmlFor={`q-${i.productId}-${i.size}`}>Quantity</label>
