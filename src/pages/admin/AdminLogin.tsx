@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase'
 import { useAdmin } from '../../lib/useAdmin'
 import { inputClass, primaryBtn } from '../../lib/ui'
 import Field from '../../components/Field'
+import { MfaEnroll, MfaVerify } from './MfaScreen'
 
 export default function AdminLogin() {
   const admin = useAdmin()
@@ -24,10 +25,12 @@ export default function AdminLogin() {
   }
 
   return (
-    <main className="mx-auto max-w-sm px-4 py-16">
+    <main className="mx-auto max-w-md px-4 py-16">
       <h1 className="text-2xl font-extrabold tracking-tight">Shop admin</h1>
 
-      {admin.status === 'denied' ? (
+      {admin.status === 'loading' && <p className="mt-6 text-muted">Loading…</p>}
+
+      {admin.status === 'denied' && (
         <div className="mt-6">
           <p role="alert" className="text-accent">
             {admin.email} is signed in, but this account isn’t an admin.
@@ -40,7 +43,12 @@ export default function AdminLogin() {
             Sign out
           </button>
         </div>
-      ) : (
+      )}
+
+      {admin.status === 'enroll' && <MfaEnroll />}
+      {admin.status === 'verify' && <MfaVerify factorId={admin.factorId} />}
+
+      {admin.status === 'out' && (
         <form onSubmit={submit} className="mt-6 space-y-5">
           <Field label="Email" htmlFor="email">
             <input

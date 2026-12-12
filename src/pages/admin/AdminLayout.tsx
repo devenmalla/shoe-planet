@@ -8,23 +8,7 @@ export default function AdminLayout() {
   const admin = useAdmin()
 
   if (admin.status === 'loading') return <p className="p-6 text-muted">Loading…</p>
-  if (admin.status === 'out') return <Navigate to="/admin/login" replace />
-  if (admin.status === 'denied') {
-    return (
-      <main className="mx-auto max-w-sm px-4 py-16">
-        <p role="alert" className="text-accent">
-          {admin.email} isn’t an admin account.
-        </p>
-        <button
-          type="button"
-          onClick={() => supabase.auth.signOut()}
-          className="mt-4 underline underline-offset-4"
-        >
-          Sign out
-        </button>
-      </main>
-    )
-  }
+  if (admin.status !== 'in') return <Navigate to="/admin/login" replace />
 
   const email = admin.session.user.email ?? ''
 
