@@ -9,6 +9,8 @@ import OrderPage from './pages/OrderPage'
 import AdminLayout from './pages/admin/AdminLayout'
 import AdminLogin from './pages/admin/AdminLogin'
 import AdminOrders from './pages/admin/AdminOrders'
+import AdminProducts from './pages/admin/AdminProducts'
+import AdminProductForm from './pages/admin/AdminProductForm'
 
 export default function App() {
   return (
@@ -17,6 +19,9 @@ export default function App() {
         <Route path="admin/login" element={<AdminLogin />} />
         <Route path="admin" element={<AdminLayout />}>
           <Route index element={<AdminOrders />} />
+          <Route path="products" element={<AdminProducts />} />
+          <Route path="products/new" element={<AdminProductForm />} />
+          <Route path="products/:id" element={<AdminProductForm />} />
         </Route>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
